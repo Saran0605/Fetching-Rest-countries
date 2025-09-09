@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <button id="load">Load data</button>
+    <table>
+        <thead>
+            <th>id</th>
+            <th>title</th>
+            <th>body</th>
+        </thead>
+        <tbody id="postTable">
+
+        </tbody>
+    </table>
+
+    
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).on("click","#load",function(e){
+            e.preventDefault(0);
+            $.ajax({
+                url:'https://jsonplaceholder.typicode.com/posts',
+                method:'GET',
+                success:function(response){
+                    response.forEach(post => {
+                        let row = `
+                        <tr
+                            <td>${post.id}</td>
+                <td>${post.title}</td>
+                <td>${post.body}</td>
+                            </tr>`
+                $("#postTable").append(row);
+
+                        
+                        
+                        
+                    });
+                }
+            })
+            
+        })
+        
+    </script>
+
+</body>
+</html>

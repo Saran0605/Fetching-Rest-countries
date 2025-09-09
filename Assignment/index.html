@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 style="text-align: center">Countries</h1>
+    <div id="main-cont">
+      <div id="search">
+        <div class="input-group mb-3" style="width: 600px; margin-left: 35%">
+          <input
+            type="text"
+            id="search-val"
+            class="form-control"
+            placeholder="Search for country"
+            aria-label="Recipient's username"
+            aria-describedby="button-addon2"
+          />
+          <button
+            class="btn btn-outline-secondary search"
+            type="button"
+            id="button-addon2"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+      <div id="secondary"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        $.ajax({
+          url: "https://restcountries.com/v3.1/all?fields=name,flags,currencies,timezones",
+          method: "GET",
+          success: function (response) {
+            response.forEach((data) => {
+              let currencyKey = Object.keys(data.currencies)[0];
+              let currencyName = data.currencies[currencyKey].name;
+
+              let box = `
+                        <div id="box">
+                        <img src="${data.flags.png}" alt="" />
+          <div class="text-cont">
+            <h2 id="cname">${data.name.common}</h2>
+            <p>Currency : ${currencyName}</p>
+            <p>Time Zone : ${data.timezones[0]}</p>
+            <button type="button" value=${data.name.common} class="btn btn-primary map">Show Map</button>
+            <button type="button" value=${data.name.common} class="btn btn-success detail">Detail</button>
+          </div>
+          </div>
+          `;
+              $("#secondary").append(box);
+            });
+          },
+        });
+      });
+
+      //search button functionality
+      $(document).on("click", ".search", function (e) {
+        e.preventDefault();
+        var name = $("#search-val").val();
+        if (name === "") {
+          alert("Enter any country name");
+        } else {
+          $.ajax({
+            url: `https://restcountries.com/v3.1/name/${name}`,
+            method: "GET",
+            success: function (response) {
+              data = response[0];
+              $("#secondary").empty();
+              let currencyKey = Object.keys(data.currencies)[0];
+              let currencyName = data.currencies[currencyKey].name;
+              let box = `
+                        <div id="box">
+                        <img src="${data.flags.png}" alt="" />
+                    <div class="text-cont">
+                        <h2 id="cname">${data.name.common}</h2>
+                        <p>Currency : ${currencyName}</p>
+                        <p>Time Zone : ${data.timezones[0]}</p>
+                        <button type="button" value=${data.name.common} class="btn btn-primary map">Show Map</button>
+                        <button type="button" class="btn btn-success detail">Detail</button>
+                    </div>
+                    </div>
+          `                     ;
+              $("#secondary").append(box);
+            },
+            error:function(){
+                alert("No country found");
+            }
+          });
+        }
+      });
+
+
+      //open map using button
+      $(document).on("click",".map",function(e){
+        e.preventDefault();
+        let name = $(this).val();
+        let mapUrl = `https://www.google.com/maps/search/?api=1&query=${name}`;
+        window.open(mapUrl,"_blank");
+
+        
+      });
+
+
+
+      // showing details of that country
+      $(document).on("click",".detail",function(e){
+        e.preventDefault();
+    var name = $(this).closest("#box").find("h2").text();
+        let url = "detail.html?country=" + encodeURIComponent(name);
+        window.location.href = url;
+      })
+    </script>
+  </body>
+</html>

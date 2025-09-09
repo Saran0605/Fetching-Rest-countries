@@ -1,0 +1,18 @@
+#box{
+    height: 200px;
+    width: 600px;
+    border: 2px solid yellow;
+    margin-left: 35%;
+    display: flex;
+    
+}
+#box img{
+    height: 150px;
+    width: 220px;
+    margin: 20px;
+    
+}
+.text-cont{
+    margin-top: 10px;
+}
+
